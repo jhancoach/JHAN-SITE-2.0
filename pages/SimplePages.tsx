@@ -329,7 +329,7 @@ export const About: React.FC = () => (
           </div>
           <div className="flex items-center gap-2 text-xs bg-graphite-900/80 px-3.5 py-1.5 rounded-full border border-white/10 text-gray-300 font-semibold self-start sm:self-auto">
             <Flame size={14} className="text-amber-400" />
-            <span><strong>10 Pódios</strong> (Top 1, 2 e 3) • 15 Campanhas em Finais</span>
+            <span><strong>11 Pódios</strong> (Top 1, 2 e 3) • 16 Campanhas em Finais</span>
           </div>
         </div>
 
@@ -383,10 +383,10 @@ export const About: React.FC = () => (
               <Award size={18} className="text-orange-400" />
             </div>
             <div className="text-3xl sm:text-4xl font-display font-black text-orange-400 tracking-tight">
-              3<span className="text-base sm:text-lg text-orange-300/80 font-bold ml-1">x</span>
+              4<span className="text-base sm:text-lg text-orange-300/80 font-bold ml-1">x</span>
             </div>
             <div className="text-xs font-bold text-white mt-1 uppercase tracking-wide">TOP 3 (Pódios)</div>
-            <p className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">EWC Mundial, Copa FF & Nobru</p>
+            <p className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">FFWS & EWC Mundial, Copa FF</p>
           </div>
 
           {/* Card TOP 4 & 5 */}
@@ -434,6 +434,13 @@ export const About: React.FC = () => (
                 {
                   rank: 'TOP 2',
                   title: 'FINAL WB 2026 SPLIT 2',
+                  team: 'LOUD',
+                  teamClass: 'bg-[#00FF44]/15 text-[#00FF44] border-[#00FF44]/30',
+                  highlight: true,
+                },
+                {
+                  rank: 'TOP 3',
+                  title: 'FINAL MUNDIAL 2026 (FFWS) BANGKOK',
                   team: 'LOUD',
                   teamClass: 'bg-[#00FF44]/15 text-[#00FF44] border-[#00FF44]/30',
                   highlight: true,
