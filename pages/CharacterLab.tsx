@@ -51,7 +51,7 @@ export const CharacterLab: React.FC<CharacterLabProps> = ({ onNavigate }) => {
 
   // Sync state
   const [isSyncing, setIsSyncing] = useState(false);
-  const [lastSyncTime, setLastSyncTime] = useState('22/10/2026 às 12:34');
+  const [lastSyncTime, setLastSyncTime] = useState('15/12/2026 às 07:30');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -109,7 +109,7 @@ export const CharacterLab: React.FC<CharacterLabProps> = ({ onNavigate }) => {
       let matchType = true;
       if (catalogTypeFilter === 'Ativo') matchType = c.type === 'Ativo';
       else if (catalogTypeFilter === 'Passivo') matchType = c.type === 'Passivo';
-      else if (catalogTypeFilter === 'Novos') matchType = !!c.is_new || ['Morse', 'Nero', 'Rin', 'Oscar', 'Koda', 'Lila', 'Kassie'].includes(c.name);
+      else if (catalogTypeFilter === 'Novos') matchType = !!c.is_new || ['Frey', 'Ray', 'Morse', 'Nero', 'Rin', 'Oscar', 'Koda', 'Lila', 'Kassie'].includes(c.name);
 
       let matchRole = true;
       if (catalogRoleFilter !== 'Todos') {
@@ -765,7 +765,7 @@ export const CharacterLab: React.FC<CharacterLabProps> = ({ onNavigate }) => {
       )}
 
       {/* =====================================================================
-          TAB 3: CATÁLOGO COMPLETO GARENA (64 PERSONAGENS)
+          TAB 3: CATÁLOGO COMPLETO GARENA
          ===================================================================== */}
       {activeTab === 'catalogo' && (
         <div className="space-y-6 animate-fade-in">
@@ -775,7 +775,7 @@ export const CharacterLab: React.FC<CharacterLabProps> = ({ onNavigate }) => {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
               <input
                 type="text"
-                placeholder="Buscar por nome do personagem ou habilidade (ex: Morse, Nero, Orion, Tatsuya)..."
+                placeholder="Buscar por nome do personagem ou habilidade (ex: Frey, Ray, Morse, Nero, Tatsuya)..."
                 value={catalogSearch}
                 onChange={e => setCatalogSearch(e.target.value)}
                 className="w-full bg-graphite-900 border border-white/10 rounded-2xl py-3 pl-11 pr-4 text-xs font-bold text-white focus:outline-none focus:border-loud-500 transition-all"
@@ -811,7 +811,7 @@ export const CharacterLab: React.FC<CharacterLabProps> = ({ onNavigate }) => {
           {/* Results Counter */}
           <div className="flex items-center justify-between text-xs text-gray-400 font-bold uppercase tracking-wider px-2">
             <span>Exibindo {filteredCatalog.length} de {GARENA_CHARACTERS.length} personagens oficiais</span>
-            <span>Garena Free Fire Oficial • Atualizado com Morse & Nero</span>
+            <span>Garena Free Fire Oficial • Atualizado com Frey & Ray</span>
           </div>
 
           {/* Cards Grid */}

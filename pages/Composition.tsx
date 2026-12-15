@@ -886,6 +886,8 @@ const Composition: React.FC<CompositionProps> = ({ onNavigate }) => {
       'Thiva': { combos: ['Dimitri', 'Sonia', 'Kapella', 'Olivia'], notes: 'Acelera a velocidade de resgate de companheiros em até 70%.' },
       'Kapella': { combos: ['Dimitri', 'Alok', 'Olivia', 'Sonia'], notes: 'Aumenta efeitos de itens de cura em 20% e reduz perda de HP derrubado.' },
       'Olivia': { combos: ['Dimitri', 'Thiva', 'Kapella', 'Alok'], notes: 'Espalha 80% do efeito de cura para companheiros próximos em até 10m.' },
+      'Frey': { combos: ['Tatsuya', 'Hayato', 'Sonia', 'Kelly'], notes: 'Passiva de redução progressiva de dano (até 12%) em trocas intensas, ideal para rushers e uso de espingardas.' },
+      'Ray': { combos: ['Kelly', 'Hayato', 'Moco', 'Sonia'], notes: 'Marca oponentes em leque de 30m, finaliza automaticamente alvos com até 40 de vida e reinicia a recarga ao derrubar.' },
     };
     return map[name] || { combos: ['Kelly', 'Hayato', 'Moco', 'Sonia'], notes: 'Excelente habilidade com alto potencial de sinergia no competitivo.' };
   };
@@ -2427,7 +2429,7 @@ const Composition: React.FC<CompositionProps> = ({ onNavigate }) => {
                       Comparativo de Habilidades
                     </h3>
                     <span className="text-[10px] font-black uppercase bg-loud-500 text-black px-2 py-0.5 rounded italic">
-                      64 Oficiais Garena
+                      {GARENA_CHARACTERS.length} Oficiais Garena
                     </span>
                   </div>
                   <p className="text-xs text-premium-muted mt-0.5">
@@ -2617,7 +2619,7 @@ const Composition: React.FC<CompositionProps> = ({ onNavigate }) => {
                             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-loud-500" size={14} />
                             <input
                               type="text"
-                              placeholder="Buscar (64 personagens)..."
+                              placeholder={`Buscar (${GARENA_CHARACTERS.length} personagens)...`}
                               value={slotPickerSearch}
                               onChange={(e) => setSlotPickerSearch(e.target.value)}
                               autoFocus

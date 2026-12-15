@@ -102,26 +102,7 @@ export const AERIAL_LINKS: DriveLink[] = [
   { name: 'Solara Zip', url: 'https://fir3.net/solarazip' },
 ];
 
-export const EXTRA_CHARACTERS: Character[] = [
-  {
-    name: 'Nero',
-    imageUrl: 'https://i.ibb.co/9HSp4GsC/NERO.png',
-    type: 'Ativo',
-    ability: 'Habilidade Especial'
-  },
-  {
-    name: 'Morse',
-    imageUrl: 'https://i.ibb.co/vxyycXym/morse.png',
-    type: 'Ativo',
-    ability: 'Habilidade Especial'
-  },
-  {
-    name: 'Ray',
-    imageUrl: 'https://i.ibb.co/M55pwhqr/image.png',
-    type: 'Ativo',
-    ability: 'Habilidade Especial'
-  }
-];
+export const EXTRA_CHARACTERS: Character[] = [];
 
 export const LOADOUTS_DATA = [
   { name: 'SUPER MOCHILA DE PERNA', imageUrl: 'https://i.ibb.co/6RVvsxFb/SUPER-MOCHILA-DE-PERNA.png' },
