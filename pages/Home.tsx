@@ -1,6 +1,10 @@
-import React from 'react';
-import { ArrowRight, BarChart2, Map, Users, Shield, Sparkles, BellRing, ScanLine, LayoutGrid, Trophy, CheckCircle2, ChevronRight, BookOpen } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, BarChart2, Map, Users, Sparkles, BellRing, ChevronRight, BookOpen } from 'lucide-react';
 import { APP_LOGO, BIBLE_VERSE, BIBLE_REF, SITE_UPDATES_DATA } from '../constants';
+import { db } from '../firebase';
+import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { SiteUpdate } from '../types';
+import { mergeSiteUpdates } from '../src/utils/autoUpdates';
 
 interface HomeProps {
   onNavigate: (path: string) => void;
@@ -23,7 +27,32 @@ const ServiceCard: React.FC<{ icon: React.ReactNode, title: string, description:
 );
 
 const Home: React.FC<HomeProps> = ({ onNavigate }) => {
-  const latestUpdates = SITE_UPDATES_DATA.slice(0, 3);
+  const [firestoreUpdates, setFirestoreUpdates] = useState<SiteUpdate[]>([]);
+
+  useEffect(() => {
+    const q = query(collection(db, 'siteUpdates'), orderBy('createdAt', 'desc'), limit(10));
+    const unsubscribe = onSnapshot(
+      q,
+      (snap) => {
+        const fetched: SiteUpdate[] = [];
+        snap.forEach((d) => {
+          fetched.push({ id: d.id, source: 'firestore', ...(d.data() as Omit<SiteUpdate, 'id'>) });
+        });
+        setFirestoreUpdates(fetched);
+      },
+      () => {
+        // Silently keep built-in updates if offline
+      }
+    );
+    return () => unsubscribe();
+  }, []);
+
+  const latestUpdates = useMemo(
+    () => mergeSiteUpdates(firestoreUpdates, [], SITE_UPDATES_DATA).slice(0, 3),
+    [firestoreUpdates]
+  );
+
+  const heroAnnouncement = latestUpdates[0] || SITE_UPDATES_DATA[0];
 
   return (
     <div className="animate-fade-in">
@@ -39,11 +68,11 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
             {/* Top Announcement Pill */}
             <button
               type="button"
-              onClick={() => onNavigate('/novidades')}
+              onClick={() => onNavigate(heroAnnouncement?.linkPath || '/novidades')}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-graphite-800 hover:bg-graphite-700 border border-loud-500/40 text-loud-400 text-xs font-bold tracking-wide uppercase mb-8 animate-fade-in-down shadow-lg shadow-loud-500/10 transition-all hover:scale-105 cursor-pointer"
             >
               <span className="w-2 h-2 rounded-full bg-loud-500 animate-pulse"></span>
-              <span>NOVIDADE: Caderno Tático do Coach com Nuvem Google</span>
+              <span>NOVIDADE ({heroAnnouncement?.version || 'v3.2.0'}): {heroAnnouncement?.title || 'Estúdio de Anotação de Tela'}</span>
               <ChevronRight size={14} className="text-loud-400" />
             </button>
 

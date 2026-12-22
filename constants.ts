@@ -11,7 +11,6 @@ export const NAV_ITEMS_KEYS = [
   { key: 'game', path: '/jogo' }, 
   { key: 'news', path: '/novidades' },
   { key: 'classes', path: '/sala-de-aula' },
-  { key: 'bracket', path: '/criar-chaveamento' },
   { key: 'tactical_board', path: '/quadro-tatico' },
   { key: 'downloads', path: '/downloads' },
   { key: 'about', path: '/sobre' },
@@ -22,7 +21,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Início', path: '/' },
   { label: 'Jogo', path: '/jogo' },
   { label: 'Novidades', path: '/novidades' },
-  { label: 'Chaveamento', path: '/criar-chaveamento' },
   { label: 'Downloads', path: '/downloads' },
   { label: 'Sobre', path: '/sobre' },
 ];
@@ -137,6 +135,85 @@ export const SHEETS = {
 
 export const SITE_UPDATES_DATA: SiteUpdate[] = [
   {
+    id: 'upd-live-screen-annotator-studio',
+    title: 'Estúdio de Anotação de Tela ao Vivo & Lousa Flutuante Global',
+    tag: 'DESTAQUE',
+    version: 'v3.2.0',
+    date: '22/12/2026',
+    description: 'Espelhe qualquer janela do navegador ou jogo ao vivo para rabiscar em tempo real, congele frames de VODs e use a Lousa Flutuante em todas as páginas do site.',
+    details: [
+      'Botão flutuante "Lousa na Tela" disponível em todas as páginas com modo Desenhar e Navegar sem recarregar a tela.',
+      'Espelhamento de tela/janela ao vivo (getDisplayMedia) com botão de Congelar Frame para analisar jogadas na hora.',
+      'Colagem instantânea de prints via Ctrl+V, upload de imagem ou prancheta limpa com exportação PNG.',
+      'Ferramentas vetoriais: Caneta, Marca-texto, Seta tática, Círculo, Retângulo, Texto, Borracha e Desfazer.'
+    ],
+    iconName: 'MonitorUp',
+    linkPath: '/anotar-tela',
+    linkText: 'Abrir Anotar Tela',
+    source: 'manual',
+    featured: true,
+    author: 'Jhan Medeiros'
+  },
+  {
+    id: 'upd-chars-frey-ray-2026',
+    title: 'Novos Personagens Oficiais: Frey & Ray (Base com 66 Personagens)',
+    tag: 'NOVO',
+    version: 'v3.1.0',
+    date: '19/12/2026',
+    description: 'Adição completa dos novos personagens oficiais Frey (Blindagem Crescente) e Ray (Domínio do Eclipse) sincronizados em todo o ecossistema.',
+    details: [
+      'Frey (Passivo • Blindagem Crescente): até 12% de redução de dano cumulativa por acertos.',
+      'Ray (Ativo • Domínio do Eclipse): vínculo de eclipse que derruba inimigos com 40 de vida ou menos e reinicia ao abater.',
+      'Disponíveis imediatamente no Laboratório Tático, Montar Composição, Picks & Bans e Busca Global (Ctrl+K).',
+      'Incluídos também na galeria de Downloads de Personagens com imagens oficiais em alta definição.'
+    ],
+    iconName: 'Users',
+    linkPath: '/personagens',
+    linkText: 'Ver Personagens',
+    source: 'manual',
+    featured: true,
+    author: 'Jhan Medeiros'
+  },
+  {
+    id: 'upd-mobile-comp-print-mode',
+    title: 'Montador de Composição Mobile 2.0 + Modo Print & PNG Corrigido',
+    tag: 'MELHORIA',
+    version: 'v3.0.0',
+    date: '17/12/2026',
+    description: 'Visualização totalmente reformulada no celular com grade 4+2, controles táteis ampliados, Modo Print de alta nitidez e exportação PNG confiável.',
+    details: [
+      'Layout mobile sem cortes ou paddings espremidos, com rolagem suave e seleção rápida de habilidades.',
+      'Modo Print dedicado que gera enquadramento desktop 1440px nítido mesmo pelo celular.',
+      'Exportação PNG com pré-carregamento seguro de imagens para evitar falhas por CORS em escudos e ícones.',
+      'Visualização em Lista 4+2 otimizada para conferência rápida de pré-jogo e treino.'
+    ],
+    iconName: 'Sparkles',
+    linkPath: '/composicao',
+    linkText: 'Montar Composição',
+    source: 'manual',
+    featured: true,
+    author: 'Jhan Medeiros'
+  },
+  {
+    id: 'upd-gamehub-bracket-ffws-2026',
+    title: 'Chaveamento Integrado ao Hub Jogo & Top 3 Mundial 2026 (FFWS) Bangkok',
+    tag: 'IMPORTANTE',
+    version: 'v2.9.6',
+    date: '15/12/2026',
+    description: 'Organizamos o Criador de Chaveamento dentro da página Jogo e atualizamos o histórico competitivo com o pódio mundial de 2026 pela LOUD.',
+    details: [
+      'Criador de Chaveamento movido do menu superior para dentro da suíte Ferramentas de Jogo (/jogo).',
+      'Adição oficial em Conquistas (/sobre): TOP 3 Final Mundial 2026 (FFWS) Bangkok — LOUD.',
+      'Central de Novidades agora sincroniza automaticamente com atualizações em tempo real e feed oficial Free Fire.'
+    ],
+    iconName: 'Trophy',
+    linkPath: '/jogo',
+    linkText: 'Abrir Ferramentas de Jogo',
+    source: 'manual',
+    featured: false,
+    author: 'Jhan Medeiros'
+  },
+  {
     id: 'upd-coach-notebook-cloud',
     title: 'Caderno Tático do Coach: Anotações por Mapa & Safe Salvas na Nuvem',
     tag: 'DESTAQUE',
@@ -153,7 +230,7 @@ export const SITE_UPDATES_DATA: SiteUpdate[] = [
     iconName: 'BookOpen',
     linkPath: '/caderno-coach',
     linkText: 'Abrir Caderno Tático',
-    featured: true,
+    featured: false,
     author: 'Jhan Medeiros'
   },
   {

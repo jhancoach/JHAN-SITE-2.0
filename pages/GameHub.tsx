@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Crosshair, Users, Shield, BarChart2, ArrowRight, Layout, Map, Contact, BookOpen, Layers, Swords } from 'lucide-react';
+import { Crosshair, Users, Shield, BarChart2, ArrowRight, Layout, Map, Contact, BookOpen, Layers, Swords, MonitorUp, Trophy } from 'lucide-react';
 
 interface GameHubProps {
   onNavigate: (path: string) => void;
@@ -8,6 +8,13 @@ interface GameHubProps {
 
 const GameHub: React.FC<GameHubProps> = ({ onNavigate }) => {
   const tools = [
+    {
+      title: 'Anotar Tela, Janela & Print',
+      description: 'Espelhe qualquer janela ao vivo para rabiscar em tempo real, congele frames de VODs ou cole prints (Ctrl+V) para desenhar e baixar em PNG.',
+      icon: <MonitorUp size={32} />,
+      path: '/anotar-tela',
+      badge: 'NOVO • AO VIVO'
+    },
     {
       title: 'Laboratório Tático & Meta Comps',
       description: 'Extrator oficial da Garena. Compare habilidades lado a lado (Morse, Nero, Orion, etc.) e descubra as melhores composições do meta.',
@@ -21,6 +28,13 @@ const GameHub: React.FC<GameHubProps> = ({ onNavigate }) => {
       icon: <BookOpen size={32} />,
       path: '/caderno-coach',
       badge: 'NOVO & NUVEM'
+    },
+    {
+      title: 'Criador de Chaveamento',
+      description: 'Monte chaves de campeonatos (8, 12, 16 ou 48 times), defina MD1/MD3/MD5 com logos oficiais e exporte overlay para transmissão.',
+      icon: <Trophy size={32} />,
+      path: '/criar-chaveamento',
+      badge: 'TORNEIOS • OBS'
     },
     {
       title: 'Quadro Tático Interativo',

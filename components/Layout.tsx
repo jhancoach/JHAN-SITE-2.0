@@ -10,6 +10,7 @@ import { TeamLogoManagerModal } from './TeamLogoManagerModal';
 import { PWAInstallButton } from './PWAInstallButton';
 import { OfflineIndicator } from './OfflineIndicator';
 import { GlobalSearchModal } from './GlobalSearchModal';
+import { GlobalScreenAnnotator } from './GlobalScreenAnnotator';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -55,7 +56,8 @@ const Layout: React.FC<LayoutProps> = ({ children, currentPage, onNavigate, onBa
       '/quadro-tatico',
       '/caderno-coach',
       '/caderno-tatico',
-      '/criar-chaveamento'
+      '/criar-chaveamento',
+      '/anotar-tela'
     ];
 
     const downloadPages = [
@@ -84,7 +86,7 @@ const Layout: React.FC<LayoutProps> = ({ children, currentPage, onNavigate, onBa
   };
 
   // Pages that should take up the full screen (no container padding, no footer)
-  const isFullScreenApp = ['/mapeamento', '/quadro-tatico'].includes(currentPage);
+  const isFullScreenApp = ['/mapeamento', '/quadro-tatico', '/anotar-tela'].includes(currentPage);
 
   const currentIndex = NAV_ITEMS_KEYS.findIndex(item => item.path === currentPage);
   const prevPage = currentIndex > 0 ? NAV_ITEMS_KEYS[currentIndex - 1] : null;
@@ -478,6 +480,10 @@ const Layout: React.FC<LayoutProps> = ({ children, currentPage, onNavigate, onBa
         isOpen={isSearchOpen} 
         onClose={() => setIsSearchOpen(false)} 
         onNavigate={onNavigate} 
+      />
+      <GlobalScreenAnnotator 
+        currentPage={currentPage} 
+        onOpenStudio={() => onNavigate('/anotar-tela')} 
       />
     </div>
   );

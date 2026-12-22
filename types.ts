@@ -122,6 +122,9 @@ export interface SiteUpdate {
   iconName?: string;
   linkPath?: string;
   linkText?: string;
+  externalUrl?: string;
+  imageUrl?: string;
+  source?: 'manual' | 'auto' | 'garena' | 'firestore';
   featured?: boolean;
   author?: string;
   createdAt?: any;

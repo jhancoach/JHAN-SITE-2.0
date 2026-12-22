@@ -25,6 +25,7 @@ import CoachNotebook from './pages/CoachNotebook';
 import CharacterLab from './pages/CharacterLab';
 import { PetsPage } from './pages/PetsPage';
 import { WeaponsPage } from './pages/WeaponsPage';
+import ScreenAnnotationStudio from './pages/ScreenAnnotationStudio';
 import { SHEETS, LOADOUTS_DATA, MAPS_PINGOS_DATA, RECURSOS_DATA } from './constants';
 import { INITIAL_PRESET_LOGOS } from './constants/brandingConstants';
 import { Language } from './translations';
@@ -62,7 +63,8 @@ const App: React.FC = () => {
       '/criar-chaveamento',
       '/comparativo-meta',
       '/laboratorio-meta',
-      '/novidades'
+      '/novidades',
+      '/anotar-tela'
     ];
     const downloadPages = [
       '/mapas',
@@ -170,6 +172,7 @@ const App: React.FC = () => {
       {renderRoute('/admin-logos-times', <AdminTeamLogos />)}
       {renderRoute('/admin-sala-de-aula', <AdminVideoClasses />)}
       {renderRoute('/safes', <Safes />)}
+      {renderRoute('/anotar-tela', <ScreenAnnotationStudio />)}
     </Layout>
   );
 };

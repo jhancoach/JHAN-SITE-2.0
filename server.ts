@@ -1,5 +1,7 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
+import vm from "node:vm";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -31,6 +33,168 @@ async function startServer() {
   // Health check endpoint
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok", timestamp: new Date().toISOString() });
+  });
+
+  // Auto-updates cache (10 minutes)
+  let autoUpdatesCache: { timestamp: number; payload: any } | null = null;
+  const AUTO_CACHE_TTL_MS = 10 * 60 * 1000;
+
+  const extractNuxtPayload = (html: string): any | null => {
+    const match = html.match(/window\.__NUXT__=(.*?);<\/script>/s);
+    if (!match || !match[1]) return null;
+    try {
+      const sandbox = Object.create(null);
+      return vm.runInNewContext(`(${match[1]})`, sandbox, {
+        timeout: 300,
+      });
+    } catch {
+      return null;
+    }
+  };
+
+  // Automatic live updates endpoint (syncs local roster + Garena Free Fire official feed)
+  app.get("/api/auto-updates", async (req, res) => {
+    const force = req.query.force === "1";
+    const now = Date.now();
+
+    if (!force && autoUpdatesCache && now - autoUpdatesCache.timestamp < AUTO_CACHE_TTL_MS) {
+      return res.json(autoUpdatesCache.payload);
+    }
+
+    let localChars: Array<{ id: number; name: string; ability?: string; type?: string; is_new?: boolean }> = [];
+    try {
+      const charsPath = path.join(process.cwd(), "src", "data", "garenaCharacters.json");
+      if (fs.existsSync(charsPath)) {
+        localChars = JSON.parse(fs.readFileSync(charsPath, "utf-8"));
+      }
+    } catch {
+      localChars = [];
+    }
+
+    const newLocalChars = localChars.filter((c) => c.is_new).map((c) => c.name);
+    const localIds = new Set(localChars.map((c) => c.id));
+    const localNames = new Set(localChars.map((c) => (c.name || "").toLowerCase()));
+
+    const autoUpdates: any[] = [];
+    let garenaOk = false;
+    let totalRemoteChars: number | undefined;
+    let remoteNewChars: string[] = [];
+
+    const [newsResult, charsResult] = await Promise.allSettled([
+      fetch("https://ff.garena.com/pt/news/", {
+        headers: { "User-Agent": "Mozilla/5.0" },
+        signal: AbortSignal.timeout(4000),
+      }).then((r) => (r.ok ? r.text() : "")),
+      fetch("https://ff.garena.com/pt/chars/", {
+        headers: { "User-Agent": "Mozilla/5.0" },
+        signal: AbortSignal.timeout(4000),
+      }).then((r) => (r.ok ? r.text() : "")),
+    ]);
+
+    if (charsResult.status === "fulfilled" && charsResult.value) {
+      const nuxt = extractNuxtPayload(charsResult.value);
+      const dataBlocks = Array.isArray(nuxt?.data) ? nuxt.data : [];
+      const charBlock = dataBlocks.find((b: any) => b && Array.isArray(b.list));
+      if (charBlock) {
+        garenaOk = true;
+        totalRemoteChars = typeof charBlock.total === "number" ? charBlock.total : charBlock.list.length;
+        remoteNewChars = charBlock.list
+          .filter((c: any) => Number(c.is_new) === 1 || c.is_new === true)
+          .map((c: any) => String(c.name || "").trim())
+          .filter(Boolean);
+
+        const missingFromLocal = charBlock.list.filter(
+          (c: any) => !localIds.has(c.id) && !localNames.has(String(c.name || "").toLowerCase())
+        );
+
+        if (missingFromLocal.length > 0) {
+          autoUpdates.push({
+            id: `garena-new-chars-${missingFromLocal.map((c: any) => c.id).join("-")}`,
+            title: `Garena anunciou novidade: ${missingFromLocal.map((c: any) => c.name).join(", ")}`,
+            tag: "NOVO",
+            version: "GARENA LIVE",
+            date: new Date().toLocaleDateString("pt-BR"),
+            description: "Novo(s) personagem(ns) detectado(s) automaticamente no servidor oficial ff.garena.com/pt/chars/.",
+            details: missingFromLocal.slice(0, 4).map((c: any) => `${c.name} — ${c.abstract || "Novo personagem oficial Free Fire"}`),
+            iconName: "Sparkles",
+            linkPath: "/comparativo-meta",
+            linkText: "Abrir Laboratório Meta",
+            externalUrl: "https://ff.garena.com/pt/chars/",
+            source: "garena",
+            featured: true,
+            author: "Garena Free Fire (Auto-Sync)",
+            createdAt: Date.now(),
+          });
+        }
+      }
+    }
+
+    if (newsResult.status === "fulfilled" && newsResult.value) {
+      const nuxt = extractNuxtPayload(newsResult.value);
+      const dataBlocks = Array.isArray(nuxt?.data) ? nuxt.data : [];
+      const pageBlock = dataBlocks.find((b: any) => b && Array.isArray(b.newsPageList));
+      const highlightBlock = dataBlocks.find((b: any) => b && Array.isArray(b.newsList));
+      const rawArticles = [
+        ...(Array.isArray(highlightBlock?.newsList) ? highlightBlock.newsList : []),
+        ...(Array.isArray(pageBlock?.newsPageList) ? pageBlock.newsPageList : []),
+      ];
+
+      const seenArticleIds = new Set<number>();
+      for (const art of rawArticles) {
+        if (!art || typeof art.id !== "number" || seenArticleIds.has(art.id)) continue;
+        seenArticleIds.add(art.id);
+        if (seenArticleIds.size > 6) break;
+
+        garenaOk = true;
+        const cat = String(art.category || "").trim();
+        const tag = cat.toLowerCase().includes("atualiza")
+          ? "IMPORTANTE"
+          : cat.toLowerCase().includes("esport")
+          ? "DESTAQUE"
+          : "NOVO";
+
+        const tsMs = typeof art.time === "number" ? art.time * 1000 : Date.now();
+        const dateStr = new Date(tsMs).toLocaleDateString("pt-BR");
+        const safePath = typeof art.link === "string" && art.link.startsWith("/")
+          ? `https://ff.garena.com${art.link}`
+          : `https://ff.garena.com/pt/article/${art.id}/`;
+
+        autoUpdates.push({
+          id: `garena-news-${art.id}`,
+          title: String(art.title || "Atualização Free Fire").slice(0, 180),
+          tag,
+          version: cat || "FREE FIRE OFICIAL",
+          date: dateStr,
+          description: String(art.desc || "Comunicado oficial publicado no portal Garena Free Fire Brasil.").slice(0, 320),
+          iconName: tag === "IMPORTANTE" ? "Flame" : tag === "DESTAQUE" ? "Trophy" : "Globe",
+          externalUrl: safePath,
+          imageUrl: typeof art.cover === "string" && art.cover.startsWith("https://") ? art.cover : undefined,
+          source: "garena",
+          featured: false,
+          author: "Garena Free Fire Brasil",
+          createdAt: tsMs,
+        });
+      }
+    }
+
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      platformStats: {
+        charactersCount: localChars.length,
+        newCharacters: newLocalChars,
+        mapsCount: 6,
+      },
+      garenaSync: {
+        ok: garenaOk,
+        totalRemoteChars,
+        remoteNewChars,
+        fetchedAt: new Date().toISOString(),
+      },
+      autoUpdates,
+    };
+
+    autoUpdatesCache = { timestamp: now, payload };
+    return res.json(payload);
   });
 
   // Scoreboard Extraction API
